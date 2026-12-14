@@ -20,12 +20,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Install Android SDK
+          
+      - name: Check Android SDK
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
-
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME"
+          
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
